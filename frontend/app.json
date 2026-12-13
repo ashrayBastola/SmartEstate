@@ -1,0 +1,10 @@
+{
+  "expo": {
+    "name": "SmartEstate",
+    "slug": "smartestate",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "assetBundlePatterns": ["**/*"]
+  }
+}
