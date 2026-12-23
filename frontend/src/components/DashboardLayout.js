@@ -30,7 +30,13 @@ export default function DashboardLayout({ heading, items }) {
         <Message text={error} />
       </View>
       <Text style={{ color: colors.navy, fontSize: 18, fontWeight: '700', marginBottom: space.sm }}>Your workspace</Text>
-      {items.map((item) => <SelectCard key={item.title} {...item} description="Planned module — property marketplace functionality is not included in the supplied files yet." />)}
+      {items.map((item) => (
+        <SelectCard
+          key={item.title}
+          {...item}
+          description={item.description || 'Planned module — property marketplace functionality is not included in the supplied files yet.'}
+        />
+      ))}
       <Button title="My profile" onPress={() => navigation.navigate('Profile')} />
       <Button title="Sign out" variant="outline" onPress={signOut} />
     </Screen>

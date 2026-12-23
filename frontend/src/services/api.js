@@ -7,7 +7,20 @@ const api = axios.create({ baseURL, timeout: 15000 });
 let onExpired = () => {};
 export const setOnExpired = (fn) => { onExpired = fn; };
 
-const isPublic = (url) => url.startsWith('/auth/') && url !== '/auth/me/';
+const PUBLIC_AUTH_PATHS = new Set([
+  '/auth/register/',
+  '/auth/verify-otp/',
+  '/auth/resend-otp/',
+  '/auth/login/',
+  '/auth/refresh/',
+  '/auth/reset-password/',
+  '/auth/logout/',
+]);
+
+const isPublic = (url = '') => {
+  const path = url.split('?')[0];
+  return PUBLIC_AUTH_PATHS.has(path) || path === '/health/' || path.startsWith('/public/');
+};
 
 api.interceptors.request.use(async (config) => {
   const access = await getToken('access');
