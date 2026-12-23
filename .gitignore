@@ -1,4 +1,3 @@
-cat << 'EOF' > .gitignore
 # Environment files
 .env
 .env.*
@@ -30,4 +29,3 @@ yarn-debug.log*
 .DS_Store
 .vscode/
 .idea/
-EOF

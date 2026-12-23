@@ -9,7 +9,14 @@
       "**/*"
     ],
     "plugins": [
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "SmartEstate needs access to your photos to upload property images.",
+          "cameraPermission": "SmartEstate needs camera access to take property photos."
+        }
+      ]
     ]
   }
 }
