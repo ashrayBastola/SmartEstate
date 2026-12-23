@@ -31,6 +31,7 @@ INSTALLED_APPS = [
     "rest_framework_simplejwt.token_blacklist",
 
     "authentication",
+    "properties",
 ]
 
 AUTHENTICATION_BACKENDS = [
@@ -186,6 +187,10 @@ UNFOLD = {
 FRONTEND_URL = env("FRONTEND_URL", default="http://localhost:8081")
 ADMIN_EMAIL = env("ADMIN_EMAIL", default="")
 OFFICE_NAME = env("OFFICE_NAME", default="SmartEstate")
+
+CLOUDINARY_CLOUD_NAME = env("CLOUDINARY_CLOUD_NAME", default="")
+CLOUDINARY_API_KEY = env("CLOUDINARY_API_KEY", default="")
+CLOUDINARY_API_SECRET = env("CLOUDINARY_API_SECRET", default="")
 
 SECURE_PROXY_SSL_HEADER = (
     "HTTP_X_FORWARDED_PROTO",

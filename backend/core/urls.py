@@ -16,11 +16,21 @@ schema_view = get_schema_view(
     permission_classes=[permissions.AllowAny],
 )
 
+v1_urlpatterns = [
+    path("", include("authentication.urls")),
+    path("properties/", include("properties.urls")),
+]
+
+api_urlpatterns = [
+    path("", include("authentication.urls")),
+    path("properties/", include("properties.urls")),
+]
+
 urlpatterns = [
     path("admin/", admin.site.urls),
-    path("api/v1/", include(("authentication.urls", "v1"), namespace="v1")),
+    path("api/v1/", include((v1_urlpatterns, "v1"), namespace="v1")),
     # Preserve /api/ prefix for the existing SmartEstate mobile frontend
-    path("api/", include("authentication.urls")),
+    path("api/", include(api_urlpatterns)),
     path("swagger/", schema_view.with_ui("swagger", cache_timeout=0), name="schema-swagger-ui"),
     path("redoc/", schema_view.with_ui("redoc", cache_timeout=0), name="schema-redoc"),
     path("swagger.json", schema_view.without_ui(cache_timeout=0), name="schema-json"),
